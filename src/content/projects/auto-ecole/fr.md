@@ -6,7 +6,6 @@ title: 'Auto-École'
 summary: 'Une auto-école pour voitures virtuelles : personne ne leur apprend à conduire, elles se débrouillent — et chaque promotion fait mieux que la précédente.'
 date: 2026-11-23
 status: done # wip | done | archived
-kind: web # web | game | desktop | mod | tool
 stack:
   - JavaScript
   - Canvas 2D

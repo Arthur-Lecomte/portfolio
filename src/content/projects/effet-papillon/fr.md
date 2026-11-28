@@ -6,7 +6,6 @@ title: 'Effet Papillon'
 summary: "Des pendules lâchés presque du même point : au début ils dansent ensemble, quelques secondes plus tard chacun fait sa vie. L'effet papillon, en direct."
 date: 2026-11-23
 status: done # wip | done | archived
-kind: web # web | game | desktop | mod | tool
 stack:
   - JavaScript
   - Canvas 2D

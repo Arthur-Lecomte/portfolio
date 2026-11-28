@@ -1,6 +1,6 @@
-# Weekly dependency updates for the site, the GitHub Actions and, later,
-# each demo (demos keep their own package.json — add one entry per demo
-# directory when a demo with dependencies is created).
+# Weekly dependency updates for the site and the GitHub Actions. Demos
+# have no entry on purpose: demos/ is synced from the upstream project
+# repos, and CI audits their dependencies via scripts/audit-demos.mjs.
 version: 2
 updates:
   - package-ecosystem: npm

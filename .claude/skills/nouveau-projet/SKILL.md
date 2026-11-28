@@ -20,7 +20,7 @@ Relis d'abord CLAUDE.md (règles) et docs/demos.md (règles des démos).
    web). Si démo : copie/adapte le projet dans `demos/<slug>/`, chemins
    relatifs, lien de retour vers `../../projets/<slug>/`, clés localStorage
    préfixées `<slug>:`, aucune requête externe (tout embarqué).
-4. **Pré-remplissage** : remplis ce qui est factuel (date, status, kind,
+4. **Pré-remplissage** : remplis ce qui est factuel (date, status,
    stack, liens, thirdParty complet avec licences). Laisse des `TODO(arthur)`
    pour ce qui relève de lui : l'idée, ses décisions, la note IA, le résumé.
    Ne rien inventer sur lui.

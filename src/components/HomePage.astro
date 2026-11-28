@@ -7,7 +7,7 @@
  */
 import { site } from '../data/site';
 import { t, localizePath, type Locale } from '../i18n/ui';
-import { getPublishedProjects, getEnglishText } from '../lib/projects';
+import { getPublishedProjects, getEnglishText, projectSlug } from '../lib/projects';
 import ProjectCard from './ProjectCard.astro';
 
 interface Props {
@@ -28,7 +28,7 @@ const shown = (featured.length > 0 ? featured : projects).slice(0, 4);
 const english = new Map(
   locale === 'en'
     ? await Promise.all(
-        shown.map(async (p) => [p.id, await getEnglishText(p.id.split('/')[0]!)] as const),
+        shown.map(async (p) => [p.id, await getEnglishText(projectSlug(p))] as const),
       )
     : [],
 );
@@ -109,9 +109,6 @@ const cvNote = locale === 'en' && !site.cv.en && site.cv.fr ? ` ${strings.cvFren
   }
 
   .card-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
-    gap: var(--space-md);
     margin-bottom: var(--space-md);
   }
 </style>

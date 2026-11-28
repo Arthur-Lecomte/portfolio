@@ -4,8 +4,7 @@
  * English version of /projets/ is /en/projets/.
  */
 
-export const locales = ['fr', 'en'] as const;
-export type Locale = (typeof locales)[number];
+export type Locale = 'fr' | 'en';
 
 export function altLocale(locale: Locale): Locale {
   return locale === 'fr' ? 'en' : 'fr';
@@ -13,13 +12,12 @@ export function altLocale(locale: Locale): Locale {
 
 /** Prefix a root-relative path for the given locale. */
 export function localizePath(locale: Locale, path: string): string {
-  return locale === 'fr' ? path : `/en${path === '/' ? '/' : path}`;
+  return locale === 'fr' ? path : `/en${path}`;
 }
 
 /** The same page in the other language. */
 export function switchPath(path: string, to: Locale): string {
-  const bare = path.replace(/^\/en(?=\/|$)/, '') || '/';
-  return to === 'fr' ? bare : `/en${bare === '/' ? '/' : bare}`;
+  return localizePath(to, path.replace(/^\/en(?=\/|$)/, '') || '/');
 }
 
 const dateFormats: Record<Locale, Intl.DateTimeFormat> = {
@@ -61,9 +59,6 @@ export const ui = {
     statusWip: 'en cours',
     statusDone: 'terminé',
     statusArchived: 'archivé',
-    notFoundTitle: 'Page introuvable',
-    notFoundText: 'Cette page n’existe pas, ou plus.',
-    notFoundHome: 'Retour à l’accueil',
   },
   en: {
     skipLink: 'Skip to content',
@@ -94,9 +89,6 @@ export const ui = {
     statusWip: 'in progress',
     statusDone: 'done',
     statusArchived: 'archived',
-    notFoundTitle: 'Page not found',
-    notFoundText: 'This page does not exist, or not anymore.',
-    notFoundHome: 'Back to the home page',
   },
 } as const;
 

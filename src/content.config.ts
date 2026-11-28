@@ -36,7 +36,6 @@ const projects = defineCollection({
         ...textFields,
         date: z.coerce.date(),
         status: z.enum(['wip', 'done', 'archived']),
-        kind: z.enum(['web', 'game', 'desktop', 'mod', 'tool']),
         /** 1 to 8 technologies, free text. */
         stack: z.array(z.string().min(1)).min(1).max(8),
         /** 'internal' = served from demos/<slug>/, or an external https URL. */

@@ -3,6 +3,20 @@
 Trois lignes par décision : le problème, l'option retenue, pourquoi.
 Les plus récentes en haut.
 
+## 2026-11-28 — Nettoyage « code mort » (revue ponytail, site + démos)
+
+Une revue multi-agents (chaque constat contre-vérifié par un agent chargé de
+le réfuter) a trouvé du code sans consommateur. Retenu : supprimer — champ de
+schéma `kind` (jamais lu), chaînes 404 de ui.ts (la page les écrit en dur),
+bloc `i18n` d'astro.config (dist vérifié identique au octet près), filtre
+sitemap 404 (doublon du filtre intégré), page /styleguide + sa feuille (outil
+de l'ARRÊT 2, jamais construite en prod, dérivée de la réalité) ; mutualiser
+`.card-grid`/`.draft-badge` dans global.css ; même passe dans les six repos
+amont des démos puis synchro ici (PR #28). Écarté volontairement : tout ce qui
+touche verify-content.mjs (passerelle sécurité), le `rel="noopener"` de
+ProjectDetail, les tokens figés (--text-2xl), `plausibleDomain` (trace de la
+décision CNIL) et l'enum de disponibilité (décision d'Arthur).
+
 ## 2026-11-25 — Charte d'interface des démos (« charte légère »)
 
 Les six démos avaient chacune leurs couleurs, libellés et aides : on

@@ -27,7 +27,8 @@ if (!existsSync(dist)) {
   process.exit(1);
 }
 
-for (const file of walk(dist)) {
+const pages = walk(dist);
+for (const file of pages) {
   const html = readFileSync(file, 'utf8');
   for (const m of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
     const url = m[1];
@@ -62,4 +63,4 @@ if (errors.length > 0) {
   for (const e of errors) console.error(`  ✗ ${e}`);
   process.exit(1);
 }
-console.log(`\nLink check passed (${walk(dist).length} pages).`);
+console.log(`\nLink check passed (${pages.length} pages).`);

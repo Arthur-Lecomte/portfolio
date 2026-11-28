@@ -6,7 +6,6 @@ title: 'Prisma'
 summary: 'Un bac à sable de lumière : on place des lasers, puis on sculpte leurs rayons avec des miroirs, des prismes, des lentilles et des filtres — arc-en-ciel compris.'
 date: 2026-11-23
 status: done # wip | done | archived
-kind: web # web | game | desktop | mod | tool
 stack:
   - JavaScript
   - Canvas 2D
