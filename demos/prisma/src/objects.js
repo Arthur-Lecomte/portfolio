@@ -71,7 +71,7 @@ export function prismVertices(obj) {
   return pts;
 }
 
-export function sagitta(R, a) {
+function sagitta(R, a) {
   return R - Math.sqrt(R * R - a * a);
 }
 
@@ -112,7 +112,7 @@ export function lensGeometry(obj) {
 
 // Sampled outline polygon of a lens, for rendering and hit-testing.
 export function lensOutline(obj, steps = 24) {
-  const { d, u, a, R } = lensGeometry(obj);
+  const { d, u, a, R, s, tc } = lensGeometry(obj);
   const c = center(obj);
   const pts = [];
   const profile = (y, side) => {
@@ -120,9 +120,9 @@ export function lensOutline(obj, steps = 24) {
     const root = Math.sqrt(R * R - y * y);
     let pd;
     if (obj.kind === 'convex') {
-      pd = side * (root - (R - sagitta(R, a)));
+      pd = side * (root - (R - s));
     } else {
-      pd = side * (4 + R - root); // 4 = tc / 2, see lensGeometry
+      pd = side * (tc / 2 + R - root);
     }
     return add(c, add(mul(d, pd), mul(u, y)));
   };
@@ -161,7 +161,7 @@ function rectSurfaces(obj, w, h, spot) {
 export function surfacesOf(obj) {
   switch (obj.type) {
     case 'laser':
-      return rectSurfaces({ ...obj }, 56, 22, false);
+      return rectSurfaces(obj, 56, 22, false);
     case 'wall':
       return rectSurfaces(obj, obj.w, obj.h, true);
     case 'mirror': {

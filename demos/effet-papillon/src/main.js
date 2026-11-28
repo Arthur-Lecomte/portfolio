@@ -434,8 +434,7 @@ sceneEl.addEventListener('pointerdown', (e) => {
   drag = { bob: hit.bob, resume: running || !reducedMotion.matches };
   base.th1 = hit.p.s[0];
   base.th2 = hit.p.s[2];
-  running = false;
-  toggleBtn.textContent = 'Lecture';
+  setRunning(false);
   applyDrag(e);
 });
 
@@ -496,8 +495,7 @@ sceneEl.addEventListener('keydown', (e) => {
       return;
   }
   e.preventDefault();
-  running = false;
-  toggleBtn.textContent = 'Lecture';
+  setRunning(false);
   resetRun();
   scheduleRender();
 });
@@ -509,7 +507,6 @@ toggleBtn.addEventListener('click', () => setRunning(!running));
 resetBtn.addEventListener('click', () => {
   resetRun();
   setRunning(true);
-  scheduleRender();
 });
 
 function reflectOutputs() {

@@ -1,10 +1,6 @@
 // Pure 2D geometry helpers. World coordinates are abstract pixels, y down.
 
-export const EPS = 1e-9;
-
-export function vec(x, y) {
-  return { x, y };
-}
+const EPS = 1e-9;
 
 export function add(a, b) {
   return { x: a.x + b.x, y: a.y + b.y };
@@ -22,11 +18,11 @@ export function dot(a, b) {
   return a.x * b.x + a.y * b.y;
 }
 
-export function cross(a, b) {
+function cross(a, b) {
   return a.x * b.y - a.y * b.x;
 }
 
-export function len(a) {
+function len(a) {
   return Math.hypot(a.x, a.y);
 }
 

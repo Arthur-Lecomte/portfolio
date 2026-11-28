@@ -4,12 +4,13 @@
 // centre, y pointing down, 1 unit = min(canvas width, height). Rendering
 // applies the transform, so a window resize never forces a recompute.
 
-export const SAMPLES = 512; // points per resampled path and per trail
+const SAMPLES = 512; // points per resampled path and per trail
 
-// Resample a polyline into `count` points evenly spaced along the closed
+// Resample a polyline into SAMPLES points evenly spaced along the closed
 // loop (the last point connects back to the first). Returns null for a
 // degenerate (zero-length) input.
-export function resampleClosed(points, count = SAMPLES) {
+export function resampleClosed(points) {
+  const count = SAMPLES;
   const n = points.length;
   const lengths = [0];
   let total = 0;
@@ -71,7 +72,8 @@ export function analyse(points) {
 
 // Path traced by the chain tip over one full period, keeping only the
 // first `count` circles. Cheap enough to recompute on every slider move.
-export function reconstructPath({ offset, terms }, count, samples = SAMPLES) {
+export function reconstructPath({ offset, terms }, count) {
+  const samples = SAMPLES;
   const used = Math.min(count, terms.length);
   const out = new Array(samples);
   for (let i = 0; i < samples; i++) {

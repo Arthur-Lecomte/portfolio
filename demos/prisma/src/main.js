@@ -116,10 +116,10 @@ const app = {
     app.changed();
   },
 
-  cycleSelection(dir) {
+  cycleSelection() {
     if (!state.objects.length) return;
     const idx = state.objects.findIndex((o) => o.id === state.selectedId);
-    const next = state.objects[(idx + dir + state.objects.length) % state.objects.length];
+    const next = state.objects[(idx + 1) % state.objects.length];
     app.select(next.id);
   },
 

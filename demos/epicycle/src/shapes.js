@@ -27,7 +27,8 @@ function ellipseArc(points, cx, cy, rx, ry, rot, a0, a1, steps) {
 
 // Centre a shape and scale its largest dimension to `size` units, so every
 // example fills the canvas the same way regardless of how it was authored.
-function fit(points, size = 0.72) {
+function fit(points) {
+  const size = 0.72;
   let minX = Infinity;
   let minY = Infinity;
   let maxX = -Infinity;
