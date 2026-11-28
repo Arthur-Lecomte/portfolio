@@ -6,7 +6,6 @@ title: "Rubik's Cube 3D"
 summary: "Un Rubik's Cube en 3D dans le navigateur : on le tourne à la main, on le mélange, et il se résout tout seul, coup par coup."
 date: 2026-11-21
 status: done # wip | done | archived
-kind: web # web | game | desktop | mod | tool
 stack:
   - JavaScript
   - three.js

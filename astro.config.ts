@@ -11,25 +11,15 @@ export default defineConfig({
 
   integrations: [
     sitemap({
-      // The sitemap's i18n block is independent from Astro's own i18n
-      // config — keep both in sync. Keys match path prefixes.
+      // i18n here only adds hreflang alternates to the sitemap; the site
+      // routes its languages itself (src/i18n/ui.ts + manual en/ pages).
+      // Keys match path prefixes: French at the root, English under /en/.
       i18n: {
         defaultLocale: 'fr',
         locales: { fr: 'fr-FR', en: 'en-US' },
       },
-      filter: (page) => !page.includes('/404'),
     }),
   ],
-
-  i18n: {
-    locales: ['fr', 'en'],
-    defaultLocale: 'fr',
-    // French at the domain root (no /fr prefix), English under /en/.
-    // No redirect, no language detection.
-    routing: {
-      prefixDefaultLocale: false,
-    },
-  },
 
   build: {
     // Never inline stylesheets: the strict Content-Security-Policy

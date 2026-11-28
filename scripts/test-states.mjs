@@ -63,8 +63,9 @@ for (const c of cases) {
   console.log(`ok: ${label}`);
 }
 
-// Leave the workspace in the default state for whoever runs next.
-execSync('npm run build', { cwd: root, stdio: 'pipe' });
+// Leave the workspace in the default state for whoever runs next —
+// pointless in CI, where the workspace is discarded after the job.
+if (!process.env.CI) execSync('npm run build', { cwd: root, stdio: 'pipe' });
 
 if (errors.length > 0) {
   console.error('\nState-matrix test failed:\n');

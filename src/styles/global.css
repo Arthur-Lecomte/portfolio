@@ -235,6 +235,21 @@ main.container {
   background: var(--color-surface);
 }
 
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: var(--space-md);
+}
+
+.draft-badge {
+  display: inline-block;
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  border-radius: 3px;
+  padding: 0 0.3rem;
+  margin-left: 0.3rem;
+}
+
 .empty-state {
   border: 1px dashed var(--color-border);
   border-radius: var(--radius-md);

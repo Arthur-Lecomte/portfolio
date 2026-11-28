@@ -6,7 +6,6 @@ title: 'Épicycle'
 summary: "On dessine une forme d'un seul trait, et une chaîne de cercles qui tournent la redessine en boucle — plus il y a de cercles, plus c'est fidèle."
 date: 2026-11-24
 status: done # wip | done | archived
-kind: web # web | game | desktop | mod | tool
 stack:
   - JavaScript
   - Canvas 2D

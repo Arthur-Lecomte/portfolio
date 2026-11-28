@@ -6,7 +6,6 @@ title: 'Jeu de la vie'
 summary: 'Le jeu de la vie de Conway sur une grille sans bords : on dessine des cellules, on pose des structures classiques, et on regarde la colonie évoluer.'
 date: 2026-11-22
 status: done # wip | done | archived
-kind: web # web | game | desktop | mod | tool
 stack:
   - JavaScript
   - Canvas 2D

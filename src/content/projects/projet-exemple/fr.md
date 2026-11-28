@@ -5,7 +5,6 @@ title: 'Projet exemple'
 summary: 'La fiche témoin du site : elle montre à quoi ressemble un projet, sans en être un.'
 date: 2026-11-20
 status: done
-kind: tool
 stack:
   - Astro
   - CSS

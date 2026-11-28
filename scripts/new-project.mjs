@@ -39,7 +39,6 @@ title: "TODO(arthur): titre, 60 caractères max"
 summary: "TODO(arthur): une phrase sans jargon qui dit ce que fait le projet, 160 max"
 date: ${today}
 status: wip # wip | done | archived
-kind: tool # web | game | desktop | mod | tool
 stack: # 1 à 8 technos, en texte
   - "TODO(arthur): techno"
 ${withDemo ? 'demo: internal # la démo vit dans demos/' + slug + '/' : '# demo: internal # ou une URL https:// — décommenter si démo'}
