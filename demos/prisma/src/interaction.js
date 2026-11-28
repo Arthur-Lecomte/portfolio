@@ -184,7 +184,7 @@ export function initInteraction(app) {
       case 'n':
       case 'N': {
         e.preventDefault();
-        app.cycleSelection(1);
+        app.cycleSelection();
         break;
       }
       case 'Delete':

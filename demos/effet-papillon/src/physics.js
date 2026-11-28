@@ -1,9 +1,9 @@
 // Double pendulum physics — fixed parameters chosen for strongly chaotic
 // motion, integrated with classic RK4 at a fixed timestep.
 
-export const G = 9.81; // m/s²
-export const M1 = 1; // kg
-export const M2 = 1; // kg
+const G = 9.81; // m/s²
+const M1 = 1; // kg
+const M2 = 1; // kg
 export const L1 = 1; // m
 export const L2 = 1; // m
 export const DT = 1 / 240; // integration step (s)
